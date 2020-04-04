@@ -1,6 +1,6 @@
 # ClickHouseAggregatingQueueProcessor
 
-`ClickHouseAggregatingQueueProcessor` was created to simplify the package aggregating and inserting to CkickHouse.
+`ClickHouseAggregatingQueueProcessor` was created to simplify the package aggregating and inserting to ClickHouse.
 
 `ClickHouseAggregatingQueueProcessor` consists of:
 - Processing queue with a set of worker-threads.
