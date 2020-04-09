@@ -3,17 +3,18 @@
 `ClickHouseAggregatingQueueProcessor` was created to simplify the package aggregating and inserting to ClickHouse.
 
 `ClickHouseAggregatingQueueProcessor` consists of:
-- Processing queue with a set of worker-threads.
-- The preparation queue to create the next package.
+- Processing queue - contains packages for processing by a set of worker-threads.
+- The preparation queue - to create the next packages for processing queue.
 
 A package in a processing queue is a list of elements of an arbitrary type `T` (it is assumed that these will be entities for writing to ClickHouse).
 
-Single elements are added to the preparation queue of the next package using the `Add` method. The package is created from the preparation queue and adds to the processing queue in the following cases:
-1) The size of the next packet preparation queue exceeded `MaxPackageSize`.
-2) By timer once in `TimerPeriodMs` ms.
-3) When calling the `PushPackageToQueue` method.
+Еlements are added to the preparation queue using the `Add` and `AddCollection` methods. 
 
-Using the `AddPackage` method, you can add a package to the processing queue directly, bypassing the preparation queue.
+Еlements from preparation queue are aggregated to packages and pushed to the processing queue in the following cases:
+1) By timer once in `TimerPeriodMs` ms.
+2) By `ForcePushAllPreparedPackages` method.
+
+Using the `PushPackage` method, you can add a package to the processing queue directly, bypassing the preparation queue.
 
 When creating a queue, you must specify `Action <IClickHouseRepository, List <T>, ILogger>`, which will be executed by handler threads for each packet from the queue. The image below shows the scheme of working with packages.
 
