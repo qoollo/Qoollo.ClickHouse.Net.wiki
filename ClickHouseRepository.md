@@ -26,7 +26,7 @@ In the extension method, you must pass the configuration section for the reposit
 ``` json
 "ClickHouseConnectionPoolConfiguration": {
 "ConnectionStrings": [
-    "Host=192.168.159.131;Port=9011;Database=default;User=default;Password="
+    "Host=Host;Port=Port;Database=default;User=default;Password="
 ],
 "ConnectionPoolMaxCount": 4,
 "ConnectionPoolName": "ClickHouseConnectionPool"
